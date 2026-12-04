@@ -23,7 +23,7 @@ dependencies:
   path_provider: ^2.1.6
   qr_flutter: ^4.1.0
   unifiedpush_android: ^3.5.0
-  unifiedpush_platform_interface: ^4.0.0
+  unifiedpush_platform_interface: ^4.1.0
   window_manager: ^0.5.2
 
 dev_dependencies:
