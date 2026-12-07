@@ -35,6 +35,10 @@ env:
 jobs:
   android:
     name: Android APKs
+    # In a fork, run only when started by hand: the upstream repository
+    # already runs every push, pull request, tag and schedule.
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -90,6 +94,8 @@ jobs:
 
   linux:
     name: Linux tarball and .deb
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     env:
       # cargokit's desktop build makes no changes to the environment it is
@@ -135,6 +141,8 @@ jobs:
 
   windows:
     name: Windows zip and installer
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
     runs-on: windows-2025
     env:
       # Same remap as the Linux job, for the native kn_ffi.dll's debug
@@ -215,6 +223,7 @@ jobs:
     name: Draft release
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [android, linux, windows]
+    timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
       contents: write

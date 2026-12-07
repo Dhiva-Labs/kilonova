@@ -30,6 +30,10 @@ env:
 jobs:
   linux:
     name: Flutter (Linux)
+    # In a fork, run only when started by hand: the upstream repository
+    # already runs every push, pull request, tag and schedule.
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,6 +51,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: core
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Build Rust core for widget tests
         working-directory: core
         run: cargo build

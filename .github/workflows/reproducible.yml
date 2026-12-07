@@ -26,6 +26,10 @@ env:
 jobs:
   keystore:
     name: Throwaway signing key
+    # In a fork, run only when started by hand: the upstream repository
+    # already runs every push, pull request, tag and schedule.
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 5
     # app/android/app/build.gradle.kts falls back to the debug signing
     # config when no release key is given, and a debug keystore is
     # normally generated on first use with a random key -- fine for local
@@ -56,6 +60,8 @@ jobs:
     strategy:
       matrix:
         runner: [1, 2]
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     env:
       RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=/build --remap-path-prefix=${{ github.workspace }}/.cargo-home=/cargo-home
@@ -94,6 +100,7 @@ jobs:
     strategy:
       matrix:
         runner: [1, 2]
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -146,6 +153,7 @@ jobs:
   compare:
     name: Compare
     needs: [linux, android]
+    timeout-minutes: 10
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1

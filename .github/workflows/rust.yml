@@ -25,6 +25,10 @@ env:
 jobs:
   rust:
     name: Rust core
+    # In a fork, run only when started by hand: the upstream repository
+    # already runs every push, pull request, tag and schedule.
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 20
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -36,12 +40,15 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: core
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
 
   deny:
     name: cargo deny
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -53,6 +60,7 @@ jobs:
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           workspaces: core
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           key: cargo-deny
       - run: cargo install cargo-deny --locked
       - name: Licenses, advisories, bans and sources
