@@ -18,6 +18,7 @@ import '../../widgets/error_line.dart';
 import '../../widgets/password_fields.dart';
 import '../../widgets/seed_grid.dart';
 import '../../widgets/test_network_strip.dart';
+import '../../widgets/unaudited_note.dart';
 import '../../widgets/wallet_error_text.dart';
 import '../wallets/wallet_registry.dart';
 
@@ -223,6 +224,8 @@ class _CreateWalletScreenState extends State<CreateWalletScreen> {
             ),
           ),
         ),
+        const SizedBox(height: KnSpace.lg),
+        const UnauditedNote(),
         const SizedBox(height: KnSpace.lg),
         phone
             ? KnButton.primary(

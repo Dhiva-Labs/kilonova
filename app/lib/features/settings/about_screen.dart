@@ -5,6 +5,7 @@ import '../../src/rust/api/core.dart';
 import '../../theme/theme.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/kn_button.dart';
+import '../../widgets/unaudited_note.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -66,20 +67,7 @@ class AboutScreen extends StatelessWidget {
                 row(l.aboutLicense, l.aboutLicenseValue),
                 row(l.aboutSource, l.aboutSourceValue, mono: true),
                 const SizedBox(height: KnSpace.lg),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.warning_amber_outlined,
-                      color: c.textSecondary,
-                      size: 20,
-                    ),
-                    const SizedBox(width: KnSpace.sm),
-                    Expanded(
-                      child: Text(l.aboutUnaudited, style: text.bodyMedium),
-                    ),
-                  ],
-                ),
+                const UnauditedNote(),
                 const SizedBox(height: KnSpace.lg),
                 KnButton.text(
                   l.aboutOpenSourceLicenses,

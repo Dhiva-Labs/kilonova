@@ -8,6 +8,7 @@ import 'package:kilonova/features/wallets/wallet_registry.dart';
 import 'package:kilonova/src/rust/api/backup.dart';
 import 'package:kilonova/src/rust/api/network.dart';
 import 'package:kilonova/src/rust/api/wallets.dart';
+import 'package:kilonova/widgets/unaudited_note.dart';
 
 import '../../helpers/rust.dart';
 
@@ -159,7 +160,9 @@ void main() {
     await tester.tap(find.text('Open backup'));
     await pumpUntilFound(tester, find.text('This backup holds 1 wallet.'));
     expect(find.text('Travel'), findsOneWidget);
+    expect(find.byType(UnauditedNote), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Restore these wallets'));
     await tester.tap(find.text('Restore these wallets'));
     await pumpUntilFound(
       tester,

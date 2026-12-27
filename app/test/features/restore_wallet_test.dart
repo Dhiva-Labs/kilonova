@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kilonova/widgets/kn_field.dart';
 
 import 'package:kilonova/widgets/kn_card.dart';
+import 'package:kilonova/widgets/unaudited_note.dart';
 
 import '../helpers/rust.dart';
 
@@ -56,6 +57,7 @@ void main() {
     final vector = stagenetVector();
     await tester.pumpWidget(await testApp(tester));
     await openRestore(tester);
+    expect(find.byType(UnauditedNote), findsOneWidget);
 
     await fill(tester, 'Wallet name', 'Restored');
     await fill(tester, 'Seed words', vector['mnemonic'] as String);

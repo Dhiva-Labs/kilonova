@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kilonova/widgets/kn_field.dart';
 import 'package:kilonova/widgets/seed_grid.dart';
+import 'package:kilonova/widgets/unaudited_note.dart';
 
 import '../helpers/rust.dart';
 
@@ -21,6 +22,8 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Continue'));
     await tester.pump();
     expect(find.text('Give the wallet a name.'), findsOneWidget);
+
+    expect(find.byType(UnauditedNote), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'Savings');
     await tester.tap(find.text('Classic, 25 words'));

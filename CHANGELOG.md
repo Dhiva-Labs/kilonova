@@ -15,6 +15,12 @@ Core: kn-sync builds without its networking (`native` feature) for the
 extension, and `WalletKeys::generate_at` takes the time for a Polyseed
 birthday on platforms without a clock.
 
+## 0.4.1 (2026-12-28)
+
+Changing two settings at the same moment no longer loses one of them. The
+"not audited" note is shown when a wallet is created or restored. Updated
+libraries.
+
 ## 0.4.0 (2026-10-04)
 
 Backups: Settings, Your data saves the wallets you choose, with their sync
