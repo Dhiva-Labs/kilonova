@@ -17,9 +17,13 @@ permissions:
 jobs:
   build:
     name: Build manifest
+    # In a fork, run only when started by hand: the upstream repository
+    # already runs every push, pull request, tag and schedule.
+    if: github.repository == 'Dhiva-Labs/kilonova' || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
     runs-on: ubuntu-24.04
     container:
-      image: bilelmoussaoui/flatpak-github-actions:gnome
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

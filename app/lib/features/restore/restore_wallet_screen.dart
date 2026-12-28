@@ -15,6 +15,7 @@ import '../../widgets/kn_segments.dart';
 import '../../widgets/mode_label.dart';
 import '../../widgets/password_fields.dart';
 import '../../widgets/test_network_strip.dart';
+import '../../widgets/unaudited_note.dart';
 import '../../widgets/wallet_error_text.dart';
 import '../wallets/wallet_registry.dart';
 
@@ -232,6 +233,8 @@ class _RestoreWalletScreenState extends State<RestoreWalletScreen> {
                             const SizedBox(height: KnSpace.md),
                             ErrorLine(_error!),
                           ],
+                          const SizedBox(height: KnSpace.lg),
+                          const UnauditedNote(),
                           const SizedBox(height: KnSpace.lg),
                           phone
                               ? KnButton.primary(

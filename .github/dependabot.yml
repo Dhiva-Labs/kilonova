@@ -1,13 +1,24 @@
 version: 2
+# Each Dependabot pull request runs the full app CI (the Linux, Android and
+# Windows builds come to about 30 runner-minutes), and again every time it is
+# rebased because another update changed the same lockfile. So updates come
+# monthly, and compatible ones arrive as one pull request per ecosystem.
+# Updates outside a group still come one pull request each.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      actions:
+        update-types: [minor, patch]
   - package-ecosystem: cargo
     directory: /core
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      cargo:
+        update-types: [minor, patch]
     ignore:
       # Must move in lockstep with its Dart package and the codegen.
       - dependency-name: flutter_rust_bridge
@@ -26,7 +37,12 @@ updates:
   - package-ecosystem: pub
     directory: /app
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      # Patch only: a minor version of a 0.x package (window_manager, dbus)
+      # is a breaking one, and one breaking update would hold back the rest.
+      pub:
+        update-types: [patch]
     ignore:
       - dependency-name: flutter_rust_bridge
       # Pinned by flutter_localizations in the Flutter SDK; moves with Flutter.

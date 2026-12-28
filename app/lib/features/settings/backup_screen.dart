@@ -9,6 +9,7 @@ import '../../widgets/kn_button.dart';
 import '../../widgets/kn_card.dart';
 import '../../widgets/kn_field.dart';
 import '../../widgets/network_label.dart';
+import '../../widgets/unaudited_note.dart';
 import '../wallets/wallet_registry.dart';
 
 String _errorText(AppLocalizations l, BackupError e, int minLength) =>
@@ -361,6 +362,8 @@ class _RestoreBackupScreenState extends State<RestoreBackupScreen> {
               ]),
             ),
           ),
+          const SizedBox(height: KnSpace.md),
+          const UnauditedNote(),
           const SizedBox(height: KnSpace.md),
           Wrap(
             children: [

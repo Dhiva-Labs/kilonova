@@ -67,7 +67,10 @@ void main() {
       () => find.text('REQUESTS').evaluate().isEmpty,
       what: 'the request list to update',
     );
-    await tester.pumpAndSettle();
-    expect(find.text('Coffee'), findsNothing);
+    await pumpUntil(
+      tester,
+      () => find.text('Coffee').evaluate().isEmpty,
+      what: 'the request to go',
+    );
   });
 }
