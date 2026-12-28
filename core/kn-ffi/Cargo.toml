@@ -26,7 +26,7 @@ zeroize = "1.8"
 
 # The background worker calls in without a Flutter engine.
 [target.'cfg(target_os = "android")'.dependencies]
-jni = "=0.22.4"
+jni = "=0.22.5"
 
 [dev-dependencies]
 monero-wallet = { version = "=0.2.0", default-features = false, features = ["std", "compile-time-generators"] }
