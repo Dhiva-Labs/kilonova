@@ -1,1 +1,0 @@
-Changing two settings at the same moment no longer loses one of them. The "not audited" note is shown when you create or restore a wallet. Updated libraries. Not audited: keep only small amounts in it.

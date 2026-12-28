@@ -80,6 +80,15 @@ jobs:
           KN_KEY_ALIAS: ${{ secrets.KN_KEY_ALIAS }}
           KN_KEY_PASSWORD: ${{ secrets.KN_KEY_PASSWORD }}
         run: flutter build apk --release --split-per-abi
+      # Without this constructor the app crashes at startup; debug builds,
+      # which the other jobs test, are not shrunk and never show it.
+      - name: Check that shrinking kept what the app needs to start
+        run: |
+          for apk in app/build/app/outputs/flutter-apk/app-*-release.apk; do
+            "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" dex code \
+              --class androidx.work.impl.WorkDatabase_Impl \
+              --method '<init>()V' "$apk" > /dev/null
+          done
       - name: Name the files
         run: |
           version="${VERSION#v}"
