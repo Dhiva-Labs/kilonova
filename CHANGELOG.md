@@ -15,7 +15,9 @@ Core: kn-sync builds without its networking (`native` feature) for the
 extension, and `WalletKeys::generate_at` takes the time for a Polyseed
 birthday on platforms without a clock.
 
-## 0.4.1 (2026-12-28)
+## 0.4.2 (2026-12-28)
+
+The Android app opens again: the release build of 0.4.0 closed at startup.
 
 Changing two settings at the same moment no longer loses one of them. The
 "not audited" note is shown when a wallet is created or restored. Updated
