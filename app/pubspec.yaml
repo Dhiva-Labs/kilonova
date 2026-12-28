@@ -11,7 +11,7 @@ dependencies:
   file_selector: ^1.1.0
   flutter:
     sdk: flutter
-  flutter_local_notifications_linux: ^8.0.1
+  flutter_local_notifications_linux: ^8.0.2
   flutter_local_notifications_windows: ^3.1.1
   flutter_localizations:
     sdk: flutter
@@ -22,8 +22,8 @@ dependencies:
     path: rust_builder
   path_provider: ^2.1.6
   qr_flutter: ^4.1.0
-  unifiedpush_android: ^3.5.0
-  unifiedpush_platform_interface: ^4.0.0
+  unifiedpush_android: ^3.5.1
+  unifiedpush_platform_interface: ^4.1.0
   window_manager: ^0.5.2
 
 dev_dependencies:
