@@ -62,6 +62,13 @@ void main() {
     );
     await tester.enterText(fieldWithLabel('To'), friend);
     await tester.tap(find.text('Save'));
+    // "Ana" is also in the dialog's own field: wait for the dialog to close,
+    // or going back would close it instead of leaving the address book.
+    await pumpUntil(
+      tester,
+      () => find.text('Save').evaluate().isEmpty,
+      what: 'the dialog to close',
+    );
     await pumpUntilFound(tester, find.text('Ana'));
     await tester.pageBack();
     await tester.pumpAndSettle();
