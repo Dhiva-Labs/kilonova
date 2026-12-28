@@ -20,7 +20,7 @@ dependencies:
   intl: any
   kn_ffi:
     path: rust_builder
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   qr_flutter: ^4.1.0
   unifiedpush_android: ^3.5.1
   unifiedpush_platform_interface: ^4.1.0
